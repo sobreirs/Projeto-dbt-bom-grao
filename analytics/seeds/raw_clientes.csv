@@ -1,0 +1,23 @@
+id_cliente,nome_cliente,email,estado,data_cadastro
+1,Ana Souza,ana.souza@email.com,BA,2025-06-13
+2,Bruno Lima,BRUNO.LIMA@EMAIL.COM,BA,2025-08-11
+3,Carla Dias,carla.dias@email.com,Sp,2026-03-07
+4,Diego Alves,diego.alves@email.com,SP,2025-06-16
+5,Elisa Prado,ELISA.PRADO@EMAIL.COM,PR,2025-06-14
+6,Fábio Rocha,fabio.rocha@email.com,GO,2026-03-07
+7,Gabriela Nunes,gabriela.nunes@email.com,SP,2025-10-21
+8,Henrique Melo,henrique.melo@email.com,MG,2025-11-22
+9,Isabela Costa,ISABELA.COSTA@EMAIL.COM,SP,2025-11-20
+10,João Pereira,joao.pereira@email.com,Mg,2025-12-01
+11,Karina Teixeira,KARINA.TEIXEIRA@EMAIL.COM,ba,2025-06-23
+12,Lucas Barros,lucas.barros@email.com,Sp,2025-12-11
+13,Mariana Freitas,MARIANA.FREITAS@EMAIL.COM,PR,2025-12-03
+14,Nicolas Araújo,nicolas.araujo@email.com,BA,2025-06-24
+15,Olívia Ramos,olivia.ramos@email.com,RJ,2025-07-11
+16,Paulo Cardoso,paulo.cardoso@email.com,BA,2026-01-19
+17,Quésia Moura,QUESIA.MOURA@EMAIL.COM,RJ,2025-11-29
+18,Rafael Duarte,rafael.duarte@email.com,PR,2025-07-07
+19,Sabrina Lopes,sabrina.lopes@email.com,rj,2025-10-04
+20,Thiago Martins,thiago.martins@email.com,RJ,2026-03-13
+21,Úrsula Campos,ursula.campos@email.com,RJ,2025-06-29
+22,Vinícius Neves,vinicius.neves@email.com,MG,2025-12-23

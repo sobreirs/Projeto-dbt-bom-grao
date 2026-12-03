@@ -1,0 +1,128 @@
+
+version: 2
+
+models:
+  - name: stg_clientes
+    description: "Modelo de staging responsável pela padronização dos dados cadastrais dos clientes."
+    columns:
+      - name: id_cliente
+        description: "Identificador único do cliente (chave primária)."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_cliente
+        description: "Nome do cliente."
+        data_tests:
+          - not_null
+
+      - name: email
+        description: "Endereço de e-mail do cliente."
+        data_tests:
+          - not_null
+
+      - name: uf
+        description: "Unidade Federativa (UF) do cliente."
+        data_tests:
+          - not_null
+
+  - name: stg_produtos
+    description: "Modelo de staging responsável pela padronização dos dados cadastrais dos produtos."
+    columns:
+      - name: id_produto
+        description: "Identificador único do produto (chave primária)."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_produto
+        description: "Nome do produto."
+        data_tests:
+          - not_null
+
+      - name: categoria
+        description: "Categoria à qual o produto pertence."
+        data_tests:
+          - not_null
+
+      - name: preco_tabela
+        description: "Preço de tabela cadastrado para o produto."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"
+
+  - name: stg_pedidos
+    description: "Modelo de staging responsável pela padronização dos dados dos pedidos."
+    columns:
+      - name: id_pedido
+        description: "Identificador único do pedido (chave primária)."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_cliente
+        description: "Identificador do cliente responsável pelo pedido (chave estrangeira)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clientes')
+                field: id_cliente
+
+      - name: data_pedido
+        description: "Data em que o pedido foi realizado."
+        data_tests:
+          - not_null
+
+      - name: status
+        description: "Status atual do pedido."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['entregue', 'enviado', 'pendente', 'cancelado']
+
+  - name: stg_itens_pedido
+    description: "Modelo de staging responsável pela padronização dos dados dos itens dos pedidos."
+    columns:
+      - name: id_item
+        description: "Identificador único do item do pedido (chave primária)."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_pedido
+        description: "Identificador do pedido ao qual o item pertence (chave estrangeira)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pedidos')
+                field: id_pedido
+
+      - name: id_produto
+        description: "Identificador do produto associado ao item (chave estrangeira)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_produtos')
+                field: id_produto
+
+      - name: quantidade_produtos
+        description: "Quantidade do produto registrada no item do pedido."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"
+
+      - name: preco_unitario
+        description: "Preço unitário pelo qual o produto foi vendido no pedido."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"
