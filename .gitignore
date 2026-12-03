@@ -1,5 +1,31 @@
-target/
-dbt_packages/
-logs/
+
+# Ambiente virtual
 .venv/
-profiles.yml
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# dbt - arquivos gerados
+**/target/
+**/dbt_packages/
+**/logs/
+**/partial_parse.msgpack
+
+# IDEs e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
