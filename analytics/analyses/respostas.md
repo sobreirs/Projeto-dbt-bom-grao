@@ -1,8 +1,8 @@
 #### 1. Qual foi o faturamento total e o ticket médio por pedido?
 R: 
 
-Faturamento: 10386.69
-Ticket Médio: 220.99
+Faturamento: R$ 10386.69
+Ticket Médio: R$ 220.99
 
 #### 2. Qual foi o faturamento por mês? (janeiro a maio de 2026)
 R:
@@ -32,7 +32,7 @@ Karina Teixeira (R$ 1.650,26), Paulo Cardoso (R$ 1.355,40) e Gabriela Nunes (R$ 
 R: 
 
 BAHIA (BA) 
-Faturamento de R$ 3.910.83
+Faturamento de R$ 3.910,83
 
 #### 5. Qual produto vendeu mais unidades?
 R:

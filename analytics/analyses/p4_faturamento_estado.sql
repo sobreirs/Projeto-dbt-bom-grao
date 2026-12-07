@@ -2,7 +2,7 @@
 SELECT
 	estado,
 	SUM(faturamento_total) AS faturamento
-FROM marts.dim_clientes
+FROM {{ ref('dim_clientes') }}
 GROUP BY
 	estado
 ORDER BY faturamento DESC

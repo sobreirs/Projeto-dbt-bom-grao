@@ -2,7 +2,7 @@
 SELECT
     DATE_TRUNC('month', data_pedido) AS mes,
     SUM(valor_pedido) AS faturamento
-FROM marts.fct_pedidos
+FROM {{ ref('fct_pedidos') }}
 WHERE status = 'entregue'
     AND data_pedido >= '2026-01-01'
     AND data_pedido < '2026-06-01'

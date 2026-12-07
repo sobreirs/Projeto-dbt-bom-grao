@@ -16,4 +16,4 @@ SELECT
         END), 0),
         2
     ) AS ticket_medio
-FROM marts.fct_pedidos;
+FROM {{ ref('fct_pedidos') }};

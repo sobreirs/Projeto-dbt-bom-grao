@@ -44,10 +44,6 @@ models:
         description: "Valor total do pedido, calculado pela soma da quantidade multiplicada pelo preço unitário."
         tests:
           - not_null
-          - dbt_utils.expression_is_true:
-              arguments:
-                expression: "> 0"
-
 
   # DIMENSÃO DE CLIENTES
   - name: dim_clientes

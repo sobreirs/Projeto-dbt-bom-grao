@@ -18,7 +18,7 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
-clean-targets:         # directories to be removed by `dbt clean`
+clean-targets:       
   - "target"
   - "dbt_packages"
 
@@ -35,7 +35,6 @@ seeds:
 
 models:
   analytics:
-    # Config indicated by + and applies to all files under models/example/
     staging:
       +schema: staging
       +materialized: view

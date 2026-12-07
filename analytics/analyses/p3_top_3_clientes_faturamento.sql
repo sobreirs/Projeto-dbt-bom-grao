@@ -5,6 +5,6 @@ SELECT
 	email,
 	estado,
 	faturamento_total
-FROM marts.dim_clientes
+FROM {{ ref('dim_clientes') }}
 ORDER BY faturamento_total DESC
 LIMIT 3;
